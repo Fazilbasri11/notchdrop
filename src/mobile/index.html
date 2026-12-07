@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NotchDrop — Kirim ke Windows</title>
+  <meta name="description" content="Kirim banyak foto dan file dari iPhone/Apple ke laptop Windows dengan cepat lewat Wi-Fi lokal." />
+  <link rel="stylesheet" href="/mobile/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- Top Target PC Pill -->
+    <header class="target-header">
+      <div class="target-info">
+        <span class="laptop-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="12" rx="2.2" stroke="currentColor" stroke-width="1.8" />
+            <path d="M1.5 19.5H22.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="target-copy">
+          <span class="target-eyebrow">Kirim Cepat Wi-Fi</span>
+          <h1 id="pcName" class="target-name">Laptop Windows</h1>
+        </div>
+      </div>
+      <div id="statusBadge" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusLabel">Menghubungkan</span>
+      </div>
+    </header>
+
+    <!-- Invalid / Expired QR State -->
+    <section id="errorCard" class="glass-card error-card hidden" role="alert">
+      <div class="error-icon" aria-hidden="true">!</div>
+      <h2 class="card-title">QR Code Kedaluwarsa</h2>
+      <p id="errorMessage" class="card-subtitle">
+        Scan ulang barcode QR di notch laptop Windows kamu.
+      </p>
+    </section>
+
+    <!-- Main Sender Experience -->
+    <section id="senderMain" class="sender-main">
+      <!-- Picker Card -->
+      <div id="pickerCard" class="glass-card picker-card">
+        <div class="picker-glyph" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+            <path d="M7 19H18.5C19.88 19 21 17.88 21 16.5V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.65" />
+            <circle cx="7.5" cy="9.5" r="1.4" fill="currentColor" />
+            <path d="M4.5 15L8.2 11.6L11 14L13.2 12.1L16 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <h2 class="card-title">Pilih Foto atau File</h2>
+        <p class="card-subtitle">
+          Bisa pilih banyak foto sekaligus. Dikirim langsung lewat Wi-Fi LAN tanpa Bluetooth.
+        </p>
+
+        <div class="picker-actions">
+          <label for="photoInput" class="primary-pick-btn" id="pickPhotosLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Pilih Foto &amp; Video</span>
+          </label>
+          <input
+            id="photoInput"
+            type="file"
+            accept="image/*,video/*"
+            multiple
+            class="sr-only"
+          />
+
+          <label for="fileInput" class="secondary-pick-btn" id="pickFilesLabel">
+            Pilih Dokumen / Semua File
+          </label>
+          <input
+            id="fileInput"
+            type="file"
+            multiple
+            class="sr-only"
+          />
+        </div>
+      </div>
+
+      <!-- Selected Queue Card -->
+      <div id="queueCard" class="glass-card queue-card hidden">
+        <div class="queue-header">
+          <div>
+            <div id="queueCountText" class="queue-title">0 foto dipilih</div>
+            <div id="queueSizeText" class="queue-sub">0 MB</div>
+          </div>
+          <div class="queue-header-actions">
+            <label for="photoInput" class="chip-btn" id="addMoreBtn">+ Tambah</label>
+            <button type="button" id="clearQueueBtn" class="chip-btn muted">Hapus</button>
+          </div>
+        </div>
+
+        <div id="previewGrid" class="preview-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- Active Transfer Progress Card -->
+      <div id="progressCard" class="glass-card progress-card hidden" aria-live="polite">
+        <div class="progress-top">
+          <span id="progressTitle" class="progress-title">Mengirim ke Windows...</span>
+          <span id="progressPercent" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressFiles">0 / 0 file</span>
+          <span id="progressSpeed" class="speed-pill">Menghitung...</span>
+        </div>
+      </div>
+
+      <!-- Completed Banner -->
+      <div id="doneCard" class="glass-card done-card hidden" aria-live="polite">
+        <div class="done-check" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13L9.5 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 id="doneTitle" class="card-title">Terkirim ke Windows!</h2>
+        <p id="doneSummary" class="card-subtitle">Semua foto berhasil disimpan.</p>
+        <button type="button" id="sendMoreBtn" class="secondary-pick-btn full-width">
+          Kirim Foto Lainnya
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Send Action Bar -->
+  <footer id="sendBar" class="send-bar hidden">
+    <button type="button" id="sendBtn" class="send-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span id="sendBtnText">Kirim</span>
+    </button>
+  </footer>
+
+  <script src="/mobile/app.js"></script>
+</body>
+</html>

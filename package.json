@@ -1,0 +1,73 @@
+{
+  "name": "notchdrop",
+  "version": "1.0.0",
+  "description": "Windows Dynamic Island glassmorphism notch for ultra-fast AirDrop-style Wi-Fi LAN photo & file transfers from iPhone/Apple devices via QR code.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node src/server/cli.js",
+    "test": "node --test tests/*.test.js",
+    "build:win": "electron-builder --win portable nsis --x64",
+    "build:win-portable": "electron-builder --win portable --x64"
+  },
+  "keywords": [
+    "windows",
+    "dynamic-island",
+    "notch",
+    "glassmorphism",
+    "airdrop",
+    "iphone",
+    "qr-code",
+    "wifi-transfer",
+    "electron"
+  ],
+  "author": "Fazilbasri11",
+  "license": "MIT",
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.notchdrop.windows",
+    "productName": "NotchDrop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "NotchDrop-${version}-Windows-Portable.exe"
+    }
+  }
+}
